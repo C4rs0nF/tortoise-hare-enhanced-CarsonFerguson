@@ -156,3 +156,21 @@ let tortoiseWins = 0;
 let hareWins = 0;
 
 // strings to track wins for each
+
+function score(winner){
+    if(winner === "hare") {
+        hareWins++
+    } else if (winner === "tortoise") {
+        tortoiseWins++
+    }
+
+    scoreboard.innerHTML = `
+    <h3>score</h3>
+    <p>Tortoise: ${tortoiseWins}</p>
+    <p>Hare: ${hareWins}</p>
+    `
+}
+
+// function to update the score
+
+score();
