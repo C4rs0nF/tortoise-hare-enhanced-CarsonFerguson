@@ -1,0 +1,136 @@
+// render tortoise and hare emojis
+// trigger the move of the tortoise and the hare every second
+
+// render the track again with new positions
+// when one of the animals reaches the end of the track, show result
+
+const startBtn = document.getElementById("startBtn");
+const messageEl = document.getElementById("message");
+const trackEl = document.getElementById("track");
+
+const TRACK_LENGTH = 70;
+
+let tortoisePosition = 1;
+let harePosition = 1;
+let raceIntervalId = null;
+
+startBtn.addEventListener("click", startRace);
+// start the race with a button click
+function startRace() {
+    tortoisePosition = 1;
+    harePosition = 1;
+    messageEl.textContent = "DER' DEM GO!!";
+
+    startBtn.disabled = true;
+
+    if (raceIntervalId !== null) {
+        clearInterval(raceIntervalId);
+    }
+    // fix the position if they go beyond the race track
+    raceIntervalId = setInterval(raceStep, 500);
+}
+
+function raceStep() {
+    moveTortoise(); // move the tortoise randomly every second
+    moveHare(); // move the hare randomly every second
+    clampPosition(); // fix the position if they go beyond the race track
+    renderTrack(); //render the track again with the new positions
+
+    if (
+        tortoisePosition >= TRACK_LENGTH ||
+        harePosition >= TRACK_LENGTH
+    ) {
+        clearInterval(raceIntervalId);
+        raceIntervalId = null;
+        startBtn.disabled = false;
+        showResult;
+    }
+}
+
+function moveTortoise() {
+    // random interger 1-10
+    let roll = Math.floor(Math.random() * 10) + 1;
+
+    if (roll >= 1 && roll <= 5) {
+        // 1-5 fast plod
+        tortoisePosition += 4;
+    } else if (roll >= 6 && roll <= 7) {
+        //6-7 slip
+        tortoisePosition -= 5;
+    } else {
+        //8-10 plod
+        tortoisePosition += 1;
+    }
+}
+
+function moveHare() {
+    // random interger 1-10
+    let roll = Math.floor(Math.random() * 10) + 1;
+
+    if (roll >= 1 && roll <= 5) {
+        // 1-5 fast plod
+        harePosition += 4;
+    } else if (roll >= 6 && roll <= 7) {
+        //6-7 slip
+        harePosition -= 5;
+    } else {
+        //8-10 plod
+        harePosition += 1;
+    }
+}
+
+function clampPosition() {
+    // fit the position within the track
+    const MIN_POSITION = 1;
+    const MAX_POSITION = TRACK_LENGTH;
+
+    tortoisePosition = Math.min(
+        MAX_POSITION,
+        Math.max(MIN_POSITION, tortoisePosition),
+    );
+
+    harePosition = Math.min(
+        MAX_POSITION,
+        Math.max(MIN_POSITION, harePosition),
+    );
+}
+
+function renderTrack() {
+    trackEl.innerHTML = "";
+    for (let i = 1; i <= TRACK_LENGTH; i++) {
+        const cell = document.createElement("div");
+        cell.classList.add("cell");
+
+        const isTortoiseHere = tortoisePosition === i;
+        const isHareHere = harePosition === i;
+
+        if (isTortoiseHere && isHareHere) {
+            cell.textContent = "!!";
+            cell.classList.add("both");
+        } else if (isTortoiseHere) {
+            cell.textContent = "turtle";
+            cell.classList.add("tortoise");
+        } else if (isHareHere) {
+            cell.textContent = "hare";
+            cell.classList.add("hare");
+        }
+        trackEl.appendChild(cell);
+    }
+}
+
+function showResult() {
+    if (
+        tortoisePosition >= TRACK_LENGTH &&
+        harePosition >= TRACK_LENGTH
+    ) {
+        messageEl.textContent = "its a tie";
+    } else if (tortoisePosition >= TRACK_LENGTH) {
+        messageEl.textContent = "turtle";
+    } else if (harePosition >= TRACK_LENGTH) {
+        messageEl.textContent = "hare";
+    } else {
+        messageEl.textContent = "race over";
+    }
+}
+
+renderTrack();
