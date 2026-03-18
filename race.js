@@ -147,7 +147,7 @@ const scoreboard = document.createElement("div");
 scoreboard.className = "scoreboard";
 // create DOM element for scoreboard w/ class attribute
 // 'add class attribute to DOM element' https://stackoverflow.com/questions/1115310/how-can-i-add-a-class-to-a-dom-element-in-javascript
-trackEl.after(scoreboard);
+trackEl.before(scoreboard);
 // append element after another 
 // https://developer.mozilla.org/en-US/docs/Web/API/Element/after
 
