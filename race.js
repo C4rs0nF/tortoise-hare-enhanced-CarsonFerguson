@@ -1,6 +1,5 @@
-// render tortoise and hare emojis
+// render tortoise and hare symbols
 // trigger the move of the tortoise and the hare every second
-
 // render the track again with new positions
 // when one of the animals reaches the end of the track, show result
 
@@ -134,3 +133,16 @@ function showResult() {
 }
 
 renderTrack();
+
+// add scoreboard system to game to track wins
+
+const scoreboard = document.createElement("div");
+scoreboard.className = "scoreboard";
+
+// create DOM element for scoreboard w/ class attribute
+// 'add class attribute to DOM element' https://stackoverflow.com/questions/1115310/how-can-i-add-a-class-to-a-dom-element-in-javascript
+
+let tortoiseWins = 0;
+let hareWins = 0;
+
+// strings to track wins for each
