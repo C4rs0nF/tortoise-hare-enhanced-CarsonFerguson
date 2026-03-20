@@ -1,6 +1,5 @@
-// render tortoise and hare emojis
+// render tortoise and hare symbols
 // trigger the move of the tortoise and the hare every second
-
 // render the track again with new positions
 // when one of the animals reaches the end of the track, show result
 
@@ -43,7 +42,7 @@ function raceStep() {
         clearInterval(raceIntervalId);
         raceIntervalId = null;
         startBtn.disabled = false;
-        showResult;
+        showResult();
     }
 }
 
@@ -96,7 +95,7 @@ function clampPosition() {
 }
 
 function renderTrack() {
-    trackEl.innerHTML = "";
+    trackEl.innerHTML = ``;
     for (let i = 1; i <= TRACK_LENGTH; i++) {
         const cell = document.createElement("div");
         cell.classList.add("cell");
@@ -105,13 +104,13 @@ function renderTrack() {
         const isHareHere = harePosition === i;
 
         if (isTortoiseHere && isHareHere) {
-            cell.textContent = "!!";
+            cell.textContent = "💥";
             cell.classList.add("both");
         } else if (isTortoiseHere) {
-            cell.textContent = "turtle";
+            cell.textContent = "🐢";
             cell.classList.add("tortoise");
         } else if (isHareHere) {
-            cell.textContent = "hare";
+            cell.textContent = "🐇";
             cell.classList.add("hare");
         }
         trackEl.appendChild(cell);
@@ -124,13 +123,54 @@ function showResult() {
         harePosition >= TRACK_LENGTH
     ) {
         messageEl.textContent = "its a tie";
+        console.log("tie");
     } else if (tortoisePosition >= TRACK_LENGTH) {
         messageEl.textContent = "turtle";
+        score("tortoise");
+        console.log("turtle");
     } else if (harePosition >= TRACK_LENGTH) {
         messageEl.textContent = "hare";
+        score("hare");
+        console.log("rabbit")
     } else {
         messageEl.textContent = "race over";
+        console.log("race over");
     }
 }
 
+
 renderTrack();
+
+// add scoreboard system to game to track wins
+
+const scoreboard = document.createElement("div");
+scoreboard.className = "scoreboard";
+// create DOM element for scoreboard w/ class attribute
+// 'add class attribute to DOM element' https://stackoverflow.com/questions/1115310/how-can-i-add-a-class-to-a-dom-element-in-javascript
+trackEl.before(scoreboard);
+// append element after another 
+// https://developer.mozilla.org/en-US/docs/Web/API/Element/after
+
+
+let tortoiseWins = 0;
+let hareWins = 0;
+
+// strings to track wins for each
+
+function score(winner){
+    if(winner === "hare") {
+        hareWins++
+    } else if (winner === "tortoise") {
+        tortoiseWins++
+    }
+
+    scoreboard.innerHTML = `
+    <h3>score</h3>
+    <p>Tortoise: ${tortoiseWins}</p>
+    <p>Hare: ${hareWins}</p>
+    `
+}
+
+// function to update the score
+
+score();
